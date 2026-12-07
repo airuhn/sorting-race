@@ -71,7 +71,7 @@ To test it, I ran every algorithm on every starting pattern and on lists with di
 | Sort a nearly sorted list | Sorted & verified | Successful | Pass |
 | Sort a list with many duplicates (Few unique) | Sorted & verified | Successful | Pass |
 | Array size of 1 or 2 | No crash, sorted list | Successful | Pass |
-| Pick a 4th algorithm | Warning message, box is unticked | Successful | Pass |
+| Pick a 4th algorithm | Warning message | Successful | Pass |
 | Untick every algorithm | The last box stays ticked | Successful | Pass |
 | Use Step, Pause, Resume and Reset during a race | Race continues or restarts correctly | Successful | Pass |
 
