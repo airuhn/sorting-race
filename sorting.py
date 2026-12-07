@@ -27,7 +27,7 @@ def bubble_sort(a, steps):
         for i in range(1, n):
             steps.append(["compare", i - 1, i])
             if a[i - 1] > a[i]:
-                a[i - 1], a[i] = a[i], a[i - 1]  # Swap
+                a[i - 1], a[i] = a[i], a[i - 1]  # swap
                 steps.append(["swap", i - 1, i])
                 swapped = True
         n -= 1  # unsorted list shortened by one element
@@ -46,7 +46,7 @@ def selection_sort(a, steps):
                 smallest = j
             j += 1
         if smallest != i:
-            a[i], a[smallest] = a[smallest], a[i]  # Swap
+            a[i], a[smallest] = a[smallest], a[i]  # swap
             steps.append(["swap", i, smallest])
         i += 1
 
@@ -101,7 +101,6 @@ def merge(left, right, start, steps):
 
 def merge_sort(a, start, steps):
     # return a sorted copy of list a, recording every step in steps
-    # Base case
     if len(a) <= 1:
         return a
     # divide
