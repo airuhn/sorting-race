@@ -86,7 +86,7 @@ In the future, I would like to extend this application by:
 
 ## Wins
 
-I am particularly proud of getting the race itself to work, as I spent a lot of time debugging and going through the code to get it to work especially with every algorithm running side by side on the same data. Additionally, I enjoyed creating something that would help myself going forward as I learn and remember things better when it's shown in a visual manner. I was surprised on how much work it took to create a simple program like this to run without bugs and is one of my first projects that i've ever worked on by myself.
+I am particularly proud of getting the race itself to work, as I spent a lot of time debugging and going through the code to get it to work especially with every algorithm running side by side on the same data. Additionally, I enjoyed creating something that would help myself going forward as I learn and remember things better when it's shown in a visual manner. I was surprised on how much work it took to create a simple program like this to run without bugs as it is one of my first projects that i've ever worked on by myself.
 
 ## Acknowledgements
 
