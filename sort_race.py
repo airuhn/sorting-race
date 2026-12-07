@@ -9,7 +9,7 @@ COMPARE = "#f1d494"    # being compared
 SWAP = "#eb6289"       # swapped / written
 DONE = "#95e08e"       # finished
 
-# speed level 1-10 -> (delay in milliseconds, steps per tick)
+# speed level 1-10
 SPEEDS = [(250, 1), (150, 1), (90, 1), (50, 1), (25, 1),
           (15, 1), (10, 2), (8, 4), (5, 8), (2, 20)]
 
@@ -31,33 +31,34 @@ speed = tk.IntVar(value=5)
 guess = tk.StringVar(value=NO_GUESS)
 
 
-racers = []      # one dictionary per racing algorithm
+racers = []      
+# one dictionary per racing algorithm
 state = {
-    "data": [],          # the starting list of bar heights
+    "data": [],          
     "running": False,
     "after_id": None,
     "scored": False,
     "correct": 0,
     "total": 0,
-    "chosen": [],        # the algorithms that are ticked
+    "chosen": [],        
 }
 
 
 # racers 
 def make_racer(name):
-    # make a racer dictionary for the given algorithm name, using the current data
+    # make a racer dictionary for the given algorithm name
     data = state["data"]
     racer = {
         "name": name,
-        "arr": data.copy(),                   # the bars on screen
+        "arr": data.copy(),                   
         "original": data.copy(),
-        "steps": run_algorithm(name, data),   # every step this algorithm will take
-        "position": 0,                        # how many steps have been shown so far
+        "steps": run_algorithm(name, data),   
+        "position": 0,                        
         "comparisons": 0,
         "swaps": 0,
         "done": False,
         "verified": False,
-        "last": None,                         # the step that was just shown
+        "last": None,                       
     }
 
     best, avg, worst = COMPLEXITY[name]
@@ -102,7 +103,7 @@ def do_step(racer):
     elif kind == "swap":
         arr[i], arr[j] = arr[j], arr[i]
         racer["swaps"] += 1
-    elif kind == "write":        # here j is the value being written
+    elif kind == "write":        
         arr[i] = j
         racer["swaps"] += 1
 
@@ -146,7 +147,7 @@ def draw(racer):
         elif kind == "swap":
             highlight[i] = SWAP
             highlight[j] = SWAP
-        else:                       # write: only position i changed
+        else:                       
             highlight[i] = SWAP
 
     for index in range(n):
@@ -189,12 +190,14 @@ def selected():
 def on_algo_toggle():
     chosen = selected()
     if len(chosen) > MAX_RACERS:
-        for name in chosen:                      # untick the one that was just added
+        for name in chosen:                      
+          # untick the one that was just added
             if name not in state["chosen"]:
                 algo_vars[name].set(False)
         messagebox.showinfo("Too many racers", "Pick at most " + str(MAX_RACERS) + " algorithms.")
         return
-    if len(chosen) == 0:                         # at least one racer is needed
+    if len(chosen) == 0:                         
+          # at least one racer is needed
         algo_vars[state["chosen"][0]].set(True)
         return
     state["chosen"] = chosen
@@ -269,7 +272,8 @@ def set_speed(value):
 
 
 def reset():
-    build_racers()          # same data but with new racers
+    build_racers()          
+# same data but with new racers
 
 
 def all_done():
@@ -289,7 +293,8 @@ def any_started():
 def start():
     if state["running"]:
         return
-    if all_done():           # restart after a finished race
+    if all_done():           
+          # restart after a finished race
         build_racers()
     state["running"] = True
     pause_btn.config(text="⏸ Pause")
@@ -303,7 +308,8 @@ def pause():
         pause_btn.config(text="▶ Resume")
         set_status("Paused. Press Resume, or Step to advance one operation.")
     elif not all_done() and any_started():
-        start()              # resume after a pause
+        start()              
+          # resume after a pause
 
 
 def single_step():
